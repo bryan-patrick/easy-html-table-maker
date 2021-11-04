@@ -85,7 +85,7 @@ const createEditorTable = StateMachine => {
         func: () => {
             // !!! objects oos, do not store as variables
 
-            state.colGroup.push({
+            state.colgroupProps.push({
                 width: 0,
                 widthUnits: 'px',
             });
@@ -122,8 +122,8 @@ const createEditorTable = StateMachine => {
                 }
             }
 
-            if (state.colGroup.length > 1) {
-                state.colGroup.pop();
+            if (state.colgroupProps.length > 1) {
+                state.colgroupProps.pop();
             }
 
             if (state.headerContent.length > 1) {
@@ -187,6 +187,20 @@ const createEditorTable = StateMachine => {
 
     // Render caption
     if (state.caption) {
+        // createElement({
+        //     type: 'caption',
+        //     parent: 'editor-table',
+        //     id: 'editor-table',
+        //     isEditable: true,
+        //     innerHTML: state.captionText,
+        //     eventObject: {
+        //         listener: 'input',
+        //         func: e => {
+        //             state.captionText = e.target.textContent;
+        //             reload();
+        //         },
+        //     },
+        // });
         createElement('caption', `editor-table`, `table-caption`, false, true, state.captionText, {
             type: 'input',
             func: e => {
@@ -194,6 +208,13 @@ const createEditorTable = StateMachine => {
                 reload();
             },
         });
+    }
+
+    if (state.colgroup) {
+        createElement('colgroup', 'editor-table', 'editor-table-colgroup');
+        for (let colgroupProps = 0; colgroupProps < state.colgroupProps.length; colgroupProps++) {
+            createElement('col', 'editor-table-colgroup');
+        }
     }
 
     if (state.header) {
