@@ -8,6 +8,8 @@ const createTableRow = state => {
             colspan: 1,
             rowCollision: false,
             colCollision: false,
+            isHeader: false,
+            headerScope: 'col',
         });
     }
 
