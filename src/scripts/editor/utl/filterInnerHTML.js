@@ -11,7 +11,9 @@ const filterInnerHTML = (str, allowTags) => {
 
     $div.remove();
 
-    return $divTextContent || $divInnerText || '';
+    $divTextContent = $divTextContent === '<>' ? '' : $divTextContent; //temporary workaround
+
+    return $divTextContent || '';
 };
 
 export function addFilterInnerHTMLToInputs() {
